@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0a0b10;
+  --bg-secondary: #13141f;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  
+  --accent-earth: #10b981; /* Green */
+  --accent-fire: #ef4444; /* Red */
+  --accent-water: #3b82f6; /* Blue */
+  --accent-air: #f59e0b; /* Yellow/Orange */
+  
+  --accent-cosmic: #8b5cf6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(19, 20, 31, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cosmic-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0a0b10 100%);
+  overflow: hidden;
+}
+
+/* Base button and input styling */
+button {
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Zodiac element specific theming classes */
+.theme-earth { --theme-color: var(--accent-earth); }
+.theme-fire { --theme-color: var(--accent-fire); }
+.theme-water { --theme-color: var(--accent-water); }
+.theme-air { --theme-color: var(--accent-air); }
+.theme-default { --theme-color: var(--accent-cosmic); }
+
+.element-glow {
+  box-shadow: 0 0 20px var(--theme-color);
+}
