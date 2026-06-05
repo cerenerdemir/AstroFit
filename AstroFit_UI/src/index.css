@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-primary: #0a0b10;
-  --bg-secondary: #13141f;
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
+  --bg-primary: #fff5f7;
+  --bg-secondary: #ffffff;
+  --text-primary: #3d3135;
+  --text-secondary: #8c767e;
   
-  --accent-earth: #10b981; /* Green */
-  --accent-fire: #ef4444; /* Red */
-  --accent-water: #3b82f6; /* Blue */
-  --accent-air: #f59e0b; /* Yellow/Orange */
+  --accent-earth: #a8e6cf; /* Mint Green */
+  --accent-fire: #ffb3ba; /* Peach / Pink */
+  --accent-water: #bae1ff; /* Baby Blue */
+  --accent-air: #e8dbfc; /* Pale Lilac */
   
-  --accent-cosmic: #8b5cf6;
+  --accent-cosmic: #ffccd5;
 }
 
 * {
@@ -22,19 +22,19 @@
 
 body {
   font-family: 'Outfit', sans-serif;
-  background-color: var(--bg-primary);
+  background-color: transparent;
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* Glassmorphism Classes */
+/* Glassmorphism Classes - Soft Light Pink / White Theme */
 .glass {
-  background: rgba(19, 20, 31, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.15);
 }
 
 .cosmic-bg {
@@ -44,7 +44,7 @@ body {
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0a0b10 100%);
+  background: linear-gradient(135deg, #fff0f3 0%, #ffffff 50%, #f0f4ff 100%);
   overflow: hidden;
 }
 
@@ -63,5 +63,66 @@ button {
 .theme-default { --theme-color: var(--accent-cosmic); }
 
 .element-glow {
-  box-shadow: 0 0 20px var(--theme-color);
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.3);
+}
+
+/* Sparkle & Glow Animations */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 4px rgba(255, 182, 193, 0.8)); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.sparkling {
+  animation: sparkle 2s infinite ease-in-out;
+}
+
+.floating {
+  animation: float 4s infinite ease-in-out;
+}
+
+/* Modal overlay styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 240, 243, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  box-shadow: 0 12px 40px rgba(255, 182, 193, 0.25);
+  border-radius: 24px;
+  width: 90%;
+  max-width: 450px;
+  padding: 2.5rem;
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }

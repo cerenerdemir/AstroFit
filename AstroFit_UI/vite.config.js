@@ -14,4 +14,9 @@ export default defineConfig({
       },
     }),
   ],
+  resolve: {
+    alias: {
+      'circular-natal-horoscope-js$': 'circular-natal-horoscope-js/dist/index.js'
+    }
+  }
 })
